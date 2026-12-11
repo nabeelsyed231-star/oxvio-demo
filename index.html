@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B0F14">
+<title>Oxvio · Owner dashboard</title>
+<script>
+// EDIT HERE: the gym name shown in the dashboard.
+const GYM = "Your Gym";
+</script>
+<style>
+:root{--bg:#0B0F14;--card:#151B23;--raised:#1B2330;--line:#232B36;--text:#F2F5F8;--muted:#9AA6B2;--lime:#C8F25A;--orange:#FF9F43;--blue:#5AB8FF;--limeBg:#161E14;--limeLine:#3A4A1F;--orBg:#1F1810;--orLine:#4A3518;--blBg:#0F1B26}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,sans-serif;font-size:14px}
+button{font:inherit;cursor:pointer}
+.wrap{display:flex;min-height:100vh}
+nav{width:230px;flex:none;background:#11161D;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:3px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--lime);display:flex;align-items:center;justify-content:center;flex:none}
+nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:var(--muted);font-size:14px}
+nav button:hover{background:#161D26;color:var(--text)}
+nav button.on{background:var(--raised);color:var(--text);font-weight:700}
+nav .badge{margin-left:auto;background:var(--orBg);color:var(--orange);border-radius:999px;font-size:11px;font-weight:700;padding:2px 8px}
+.demo{margin-top:auto;padding:12px;border-radius:12px;border:1px solid var(--limeLine);background:var(--limeBg);font-size:12px;color:var(--lime);line-height:1.5}
+main{flex:1;min-width:0;padding:28px 32px 48px;max-width:1280px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{margin:4px 0 0;font-size:30px;letter-spacing:-.5px}
+h2{margin:0;font-size:16px}
+.m{color:var(--muted)}
+.s{font-size:12px}
+.btn{border:none;background:var(--lime);color:#0B0F14;font-weight:700;border-radius:11px;padding:11px 16px}
+.btn2{border:1px solid var(--limeLine);background:var(--limeBg);color:var(--lime);font-weight:700;border-radius:10px;padding:8px 12px;font-size:12.5px;white-space:nowrap}
+.btn3{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 12px;font-size:12.5px;white-space:nowrap}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi .n{font-size:30px;font-weight:800;margin-top:4px;letter-spacing:-.5px}
+.row2{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:flex-start}
+.row2>.card{flex:1 1 360px;min-width:0}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--raised)}
+.li:last-child{border-bottom:none}
+.av{width:36px;height:36px;border-radius:50%;background:var(--raised);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--lime);flex:none}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.ok{background:var(--limeBg);color:var(--lime)}.risk{background:var(--orBg);color:var(--orange)}.due{background:var(--blBg);color:var(--blue)}.gray{background:var(--raised);color:var(--muted)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th{color:var(--muted);font-weight:600;text-align:left;font-size:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--raised)}
+tr:last-child td{border-bottom:none}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover td{background:#18202A}
+.r{text-align:right}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.f{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:9px 14px;font-weight:600}
+.f.on{background:var(--lime);border-color:var(--lime);color:#0B0F14}
+input.search{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:10px 14px;min-width:240px;font:inherit}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:16px}
+.bars div.c{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end;height:100%}
+.bars .b{width:100%;max-width:36px;border-radius:8px 8px 3px 3px;background:#2F3B4A}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--lime)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+.new{animation:in .6s ease}
+@keyframes in{from{background:#1F2A14}to{background:transparent}}
+.toast{position:fixed;right:22px;bottom:22px;background:#1E2733;border:1px solid var(--limeLine);border-radius:14px;padding:13px 16px;display:flex;gap:11px;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.4);transform:translateY(20px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;z-index:20;max-width:380px}
+.toast.show{transform:none;opacity:1;visibility:visible}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:10}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#11161D;border-left:1px solid var(--line);padding:24px;transform:translateX(100%);transition:transform .3s;z-index:11;overflow:auto}
+.drawer.show{transform:none}
+.drawer-bg.show{display:block}
+.heat{display:grid;grid-template-columns:52px repeat(7,1fr);gap:5px;font-size:11px;color:var(--muted);margin-top:14px}
+.heat div.h{height:24px;border-radius:5px}
+.page{display:none}.page.on{display:block}
+@media (max-width:820px){
+ nav{position:fixed;bottom:0;top:auto;height:auto;width:100%;flex-direction:row;overflow-x:auto;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5;border-right:none;border-top:1px solid var(--line)}
+ nav button{padding:10px 12px;font-size:13px;flex:none}
+ .brand,.demo,nav .badge{display:none}
+ .mtop{display:flex!important}
+ main{padding:14px 14px 96px;width:100%}
+ h1{font-size:24px}
+ header{margin-bottom:14px}
+ .grid4{grid-template-columns:1fr 1fr!important;gap:10px}
+ .card{padding:14px;border-radius:14px}
+ .kpi .n{font-size:22px}
+ .row2>.card{flex:1 1 100%}
+ .bars{height:140px;gap:6px}
+ .hm{display:none}
+ table{min-width:0}
+ th,td{padding:9px 8px}
+ input.search{min-width:0;width:100%}
+ .filters{width:100%}
+ .li .btn2{padding:7px 10px}
+ .toast{left:14px;right:14px;bottom:84px;max-width:none}
+ .heat{grid-template-columns:44px repeat(7,1fr);gap:3px}
+ #trToday .m.s{width:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main">
+  <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B0F14" stroke-width="2.6" stroke-linecap="round"><path d="M4 17 10 11l4 4 6-7"/><path d="M15 8h5v5"/></svg></div><div><div style="font-weight:800;font-size:18px">Oxvio</div><div class="m s" id="gymName"></div></div></div>
+  <button data-p="dash" class="on">Dashboard</button>
+  <button data-p="members">Members <span class="badge" id="riskBadge"></span></button>
+  <button data-p="fees">Fees</button>
+  <button data-p="trainers">Trainers</button>
+  <button data-p="devices">Devices</button>
+  <button data-p="reports">Reports</button>
+  <div class="demo">Demo with sample data. Your real members appear here after setup.</div>
+</nav>
+
+<main>
+<div class="mtop" style="display:none;align-items:center;gap:10px;margin-bottom:14px"><div class="logo" style="width:30px;height:30px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B0F14" stroke-width="2.6" stroke-linecap="round"><path d="M4 17 10 11l4 4 6-7"/><path d="M15 8h5v5"/></svg></div><div style="flex:1"><div style="font-weight:800">Oxvio</div><div class="m s" id="gymName2"></div></div><span class="chip ok">Demo data</span></div>
+<!-- DASHBOARD -->
+<section class="page on" id="p-dash">
+  <header><div><div class="m s" id="today"></div><h1>Your gym today</h1></div><button class="btn" onclick="addMember()">Add member</button></header>
+  <div class="grid4">
+    <div class="card kpi"><div class="m s">Active members</div><div class="n" id="kActive">248</div><div class="s" style="color:var(--lime)">12 joined this month</div></div>
+    <div class="card kpi"><div class="m s">Checked in today</div><div class="n" id="kIn">86</div><div class="s" style="color:var(--blue)">Busiest hour 7 to 8 PM</div></div>
+    <div class="card kpi" style="background:var(--orBg);border-color:var(--orLine);cursor:pointer" onclick="go('members','risk')"><div class="s" style="color:#FFB46B">Not seen 3+ days</div><div class="n" style="color:var(--orange)" id="kRisk"></div><div class="s" style="color:#FFB46B">Tap to see who</div></div>
+    <div class="card kpi" style="cursor:pointer" onclick="go('fees')"><div class="m s">Fees due this week</div><div class="n" id="kDue"></div><div class="m s" id="kDueN"></div></div>
+  </div>
+  <div class="row2">
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Live check-ins</h2><span class="live"><i></i>Live</span></div><div id="feed" style="margin-top:6px"></div></div>
+    <div class="card"><h2>Not seen for 3+ days</h2><div class="m s" style="margin:6px 0 4px">One tap sends a friendly reminder to their phone and tells their trainer.</div><div id="riskList"></div></div>
+  </div>
+  <div class="row2">
+    <div class="card"><h2>Check-ins this week</h2><div class="bars" id="week"></div></div>
+    <div class="card"><h2>Trainers today</h2><div id="trToday" style="margin-top:6px"></div></div>
+  </div>
+</section>
+
+<!-- MEMBERS -->
+<section class="page" id="p-members">
+  <header><div><div class="m s" id="memSub"></div><h1>Members</h1></div>
+    <div class="filters"><input class="search" id="q" placeholder="Search by name or trainer" oninput="renderMembers()"><button class="f on" data-f="all">All</button><button class="f" data-f="risk">At risk</button><button class="f" data-f="due">Fees due</button></div></header>
+  <div class="card" style="padding:6px"><div class="tw"><table><thead><tr><th style="width:24%">Member</th><th class="hm">Trainer</th><th>Last visit</th><th class="hm">Check-in</th><th class="r hm">This month</th><th>Fees</th><th class="hm">Status</th></tr></thead><tbody id="memRows"></tbody></table></div></div>
+  <div class="m s" style="margin-top:10px">Click a member to open their profile. Sample data, names are made up.</div>
+</section>
+
+<!-- FEES -->
+<section class="page" id="p-fees">
+  <header><div><div class="m s">December</div><h1>Fees</h1></div><button class="btn" onclick="remindAll()">Remind everyone due</button></header>
+  <div class="grid4">
+    <div class="card kpi"><div class="m s">Collected this month</div><div class="n" style="color:var(--lime)" id="fCol"></div></div>
+    <div class="card kpi"><div class="m s">Due this week</div><div class="n" style="color:var(--blue)" id="fDue"></div></div>
+    <div class="card kpi" style="background:var(--orBg);border-color:var(--orLine)"><div class="s" style="color:#FFB46B">Overdue</div><div class="n" style="color:var(--orange)" id="fOver"></div></div>
+    <div class="card kpi"><div class="m s">Reminders sent</div><div class="n" id="fSent"></div></div>
+  </div>
+  <div class="card" style="padding:6px;margin-top:14px"><div class="tw"><table><thead><tr><th>Member</th><th class="hm">Plan</th><th class="r">Amount</th><th class="hm">Due date</th><th>Status</th><th class="r">Action</th></tr></thead><tbody id="feeRows"></tbody></table></div></div>
+</section>
+
+<!-- TRAINERS -->
+<section class="page" id="p-trainers">
+  <header><div><div class="m s">4 trainers</div><h1>Trainers</h1></div></header>
+  <div class="card" style="padding:6px"><div class="tw"><table><thead><tr><th>Trainer</th><th class="r">Clients</th><th class="r hm">In today</th><th class="r hm">Avg visits / month</th><th class="r">Kept after 3 months</th><th class="r">At risk</th><th class="r hm">Diet plans on track</th></tr></thead><tbody id="trRows"></tbody></table></div></div>
+  <div class="m s" style="margin-top:10px">Kept after 3 months = members who joined 3 months ago and still come.</div>
+</section>
+
+<!-- DEVICES -->
+<section class="page" id="p-devices">
+  <header><div><div class="m s">Check-in sources</div><h1>Devices</h1></div></header>
+  <div class="row2" style="margin-top:0">
+    <div class="card" style="border-color:var(--limeLine);background:var(--limeBg);display:flex;gap:16px;align-items:center">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#C8F25A" stroke-width="1.6" stroke-linecap="round"><path d="M12 11v4M8.5 7.5A5 5 0 0 1 17 11v2a9 9 0 0 1-1 4M7 11a5 5 0 0 1 .3-1.7M7 14a12 12 0 0 0 1.4 5M12 7a4 4 0 0 0-4 4v1a14 14 0 0 0 1.5 6M16 11a4 4 0 0 0-2-3.5"/></svg>
+      <div style="flex:1"><div style="font-weight:800;font-size:16px">Front desk fingerprint machine</div><div class="m s" id="syncTxt">Connected · last sync just now</div></div>
+      <button class="btn2" onclick="syncNow()">Sync now</button>
+    </div>
+    <div class="card"><div class="m s">QR check-in poster</div><div style="font-weight:700;margin-top:4px">Reception · active</div><div class="m s" style="margin-top:2px">11 phone check-ins today</div></div>
+  </div>
+  <div class="card" style="padding:6px;margin-top:14px"><div style="padding:12px 12px 0"><h2>Matching fingerprint IDs to members</h2></div><div class="tw"><table><thead><tr><th>Machine ID</th><th class="hm">Name on machine</th><th>Oxvio member</th><th class="r hm">Visits this month</th><th class="r">Status</th></tr></thead><tbody id="devRows"></tbody></table></div></div>
+</section>
+
+<!-- REPORTS -->
+<section class="page" id="p-reports">
+  <header><div><div class="m s">Last 30 days</div><h1>Reports</h1></div></header>
+  <div class="row2" style="margin-top:0">
+    <div class="card"><h2>Busiest hours</h2><div class="m s">Plan trainer shifts and classes around real demand</div><div class="heat" id="heat"></div></div>
+    <div class="card"><h2>Members still active after 3 months</h2><div class="bars" id="ret"></div></div>
+  </div>
+  <div class="grid4" style="margin-top:14px">
+    <div class="card kpi"><div class="m s">New members</div><div class="n">12</div></div>
+    <div class="card kpi"><div class="m s">Left</div><div class="n" style="color:var(--orange)">4</div></div>
+    <div class="card kpi"><div class="m s">Came back after a reminder</div><div class="n" style="color:var(--lime)">7</div></div>
+    <div class="card kpi"><div class="m s">Revenue</div><div class="n">PKR 6.1 lac</div></div>
+  </div>
+</section>
+</main>
+</div>
+
+<div class="drawer-bg" id="dbg" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-label="Member profile"></aside>
+<div class="toast" id="toast"><div class="logo" style="width:30px;height:30px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0F14" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div id="toastTxt"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const pk=n=>'PKR '+n.toLocaleString('en-PK');
+const M=[
+ {id:1,name:'Zain Abbas',plan:'Gold · 6 months',tr:'Ali',last:0,src:'Fingerprint',visits:13,fee:30000,due:'5 Jan',fs:'paid',pay:'cash',fid:'0012'},
+ {id:2,name:'Maryam Rauf',plan:'Silver · monthly',tr:'Sana',last:0,src:'Phone QR',visits:11,fee:5500,due:'20 Dec',fs:'paid',pay:'bank',fid:'0047'},
+ {id:3,name:'Usman Tariq',plan:'Silver · monthly',tr:'Ali',last:4,src:'Fingerprint',visits:5,fee:5500,due:'14 Dec',fs:'due',fid:'0103'},
+ {id:4,name:'Ayesha Noor',plan:'Gold · 3 months',tr:'Sana',last:5,src:'Fingerprint',visits:6,fee:16000,due:'2 Feb',fs:'paid',pay:'bank',fid:'0118'},
+ {id:5,name:'Ahmed Kamal',plan:'Silver · monthly',tr:'Bilal',last:0,src:'Fingerprint',visits:15,fee:5500,due:'13 Dec',fs:'due',fid:'0125'},
+ {id:6,name:'Hamza Sheikh',plan:'Basic · monthly',tr:'Bilal',last:6,src:'Fingerprint',visits:3,fee:4500,due:'12 Dec',fs:'due',fid:'0124'},
+ {id:7,name:'Nida Saleem',plan:'Gold · 12 months',tr:'Hira',last:0,src:'Fingerprint',visits:16,fee:55000,due:'1 Sep',fs:'paid',pay:'bank',fid:'0139'},
+ {id:8,name:'Saad Iqbal',plan:'Basic · monthly',tr:'Bilal',last:8,src:'Phone QR',visits:2,fee:4500,due:'8 Dec',fs:'over',fid:'0144'},
+ {id:9,name:'Faisal Haider',plan:'Silver · monthly',tr:'Ali',last:0,src:'Phone QR',visits:12,fee:5500,due:'15 Dec',fs:'due',fid:'0152'},
+ {id:10,name:'Fatima Zahid',plan:'Silver · monthly',tr:'Hira',last:3,src:'Fingerprint',visits:7,fee:5500,due:'28 Dec',fs:'paid',pay:'cash',fid:'0157'},
+ {id:11,name:'Omer Javed',plan:'Basic · monthly',tr:'Ali',last:5,src:'Fingerprint',visits:4,fee:4500,due:'10 Dec',fs:'over',fid:'0160'},
+ {id:12,name:'Sana Khalid',plan:'Gold · 6 months',tr:'Sana',last:1,src:'Fingerprint',visits:14,fee:30000,due:'19 Mar',fs:'paid',pay:'bank',fid:'0163'}
+];
+const sent={},feeSent={};let fSentCount=22,inToday=86,filter='all';
+const ini=n=>n.split(' ').map(x=>x[0]).join('');
+const lastTxt=d=>d===0?'Today':d===1?'Yesterday':d+' days ago';
+function toast(t){$('toastTxt').innerHTML=t;$('toast').classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function go(p,f){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));if(f){filter=f;syncFilter();renderMembers()}scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{filter=b.dataset.f;syncFilter();renderMembers()});
+function syncFilter(){document.querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===filter))}
+const risk=()=>M.filter(m=>m.last>=3);
+function remind(id){sent[id]=true;const m=M.find(x=>x.id===id);toast('<b>Reminder sent to '+m.name+'</b><div class="m s">Trainer '+m.tr+' was told too</div>');renderAll()}
+function feeRemind(id){feeSent[id]=true;fSentCount++;const m=M.find(x=>x.id===id);toast('<b>Fee reminder sent to '+m.name+'</b><div class="m s">'+pk(m.fee)+' · due '+m.due+'</div>');renderAll()}
+function markPaid(id){const m=M.find(x=>x.id===id);m.fs='paid';m.pay='cash';toast('<b>'+pk(m.fee)+' recorded from '+m.name+'</b><div class="m s">Receipt sent to their phone</div>');renderAll()}
+function remindAll(){let n=0;M.forEach(m=>{if(m.fs!=='paid'&&!feeSent[m.id]){feeSent[m.id]=true;n++}});fSentCount+=n;toast(n?'<b>'+n+' fee reminders sent</b>':'<b>Everyone due has been reminded</b>');renderAll()}
+function addMember(){toast('<b>New member form</b><div class="m s">Name, phone, plan, trainer and fingerprint ID</div>')}
+function syncNow(){$('syncTxt').textContent='Syncing…';setTimeout(()=>{$('syncTxt').textContent='Connected · last sync just now · '+inToday+' check-ins today';toast('<b>Fingerprint machine synced</b>')},900)}
+function renderDash(){
+ const r=risk();$('kRisk').textContent=r.length+7;$('riskBadge').textContent=r.length+7;$('kIn').textContent=inToday;
+ const due=M.filter(m=>m.fs!=='paid');$('kDue').textContent=pk(due.reduce((a,m)=>a+m.fee,0)+44500);$('kDueN').textContent=(due.length+8)+' members, reminders ready';
+ $('riskList').innerHTML=r.sort((a,b)=>b.last-a.last).map(m=>'<div class="li"><div style="flex:1"><div style="font-weight:600">'+m.name+'</div><div class="s" style="color:#FFB46B">Last visit '+m.last+' days ago · Trainer '+m.tr+'</div></div>'+(sent[m.id]?'<span class="chip ok">Reminder sent</span>':'<button class="btn2" onclick="remind('+m.id+')">Send reminder</button>')+'</div>').join('');
+ const tr=[['Ali Raza',24,6],['Sana Khan',21,3],['Bilal Ahmed',25,8],['Hira Malik',16,2]];
+ $('trToday').innerHTML=tr.map(t=>'<div class="li"><div class="av" style="color:var(--blue)">'+ini(t[0])+'</div><div style="flex:1;font-weight:600">'+t[0]+'</div><div class="m s" style="width:110px">'+t[1]+' clients in</div><span class="chip '+(t[2]>5?'risk':'gray')+'">'+t[2]+' at risk</span></div>').join('');
+}
+const feed=[['Zain Abbas','Fingerprint','Ali','7:42 PM'],['Maryam Rauf','Phone QR','Sana','7:38 PM'],['Ahmed Kamal','Fingerprint','Bilal','7:31 PM'],['Nida Saleem','Fingerprint','Hira','7:25 PM'],['Faisal Haider','Phone QR','Ali','7:19 PM']];
+function renderFeed(nw){$('feed').innerHTML=feed.slice(0,6).map((f,i)=>'<div class="li'+(i===0&&nw?' new':'')+'"><div class="av">'+ini(f[0])+'</div><div style="flex:1"><div style="font-weight:600">'+f[0]+'</div><div class="m s">'+f[1]+' · Trainer '+f[2]+'</div></div><div class="m s">'+f[3]+'</div></div>').join('')}
+const arrivals=[['Sana Khalid','Fingerprint','Sana'],['Bilal Rafiq','Phone QR','Ali'],['Hassan Ali','Fingerprint','Bilal'],['Mehwish Tariq','Fingerprint','Hira'],['Kamran Shah','Phone QR','Ali'],['Rabia Aslam','Fingerprint','Sana']];let ai=0,mins=43;
+setInterval(()=>{const a=arrivals[ai++%arrivals.length];mins++;if(mins>59)mins=0;feed.unshift([a[0],a[1],a[2],'7:'+String(mins).padStart(2,'0')+' PM']);inToday++;renderFeed(true);$('kIn').textContent=inToday},7000);
+function renderWeek(){const nums=[92,71,44,104,98,95,inToday],w=nums.map((n,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return [i===6?'Today':d.toLocaleDateString('en-GB',{weekday:'short'}),n]});$('week').innerHTML=w.map(([d,n],i)=>'<div class="c"><div class="m s">'+n+'</div><div class="b" style="height:'+Math.round(n/104*120)+'px;'+(i===6?'background:#C8F25A':'')+'"></div><div class="m s">'+d+'</div></div>').join('')}
+function renderMembers(){
+ const q=($('q').value||'').toLowerCase();
+ const rows=M.filter(m=>(filter==='all'||(filter==='risk'&&m.last>=3)||(filter==='due'&&m.fs!=='paid'))&&(m.name.toLowerCase().includes(q)||m.tr.toLowerCase().includes(q)));
+ $('memSub').textContent='248 active · '+(risk().length+7)+' at risk · '+(M.filter(m=>m.fs!=='paid').length+8)+' fees due';
+ $('memRows').innerHTML=rows.map(m=>'<tr class="click" onclick="openMember('+m.id+')"><td><div style="font-weight:600">'+m.name+'</div><div class="m s">'+m.plan+'</div></td><td class="hm">'+m.tr+'</td><td style="color:'+(m.last>=3?'#FFB46B':'var(--text)')+'">'+lastTxt(m.last)+'</td><td class="m hm">'+m.src+'</td><td class="r hm">'+m.visits+'</td><td>'+feeChip(m)+'</td><td class="hm">'+(m.last>=3?'<span class="chip risk">At risk</span>':'<span class="chip ok">Active</span>')+'</td></tr>').join('')||'<tr><td colspan="7" class="m">No members match.</td></tr>';
+}
+function feeChip(m){return m.fs==='paid'?'<span class="m s">Paid · '+m.due+'</span>':m.fs==='over'?'<span class="chip risk">Overdue · '+m.due+'</span>':'<span class="chip due">Due '+m.due+'</span>'}
+function renderFees(){
+ const due=M.filter(m=>m.fs==='due'),over=M.filter(m=>m.fs==='over'),paid=M.filter(m=>m.fs==='paid');
+ $('fCol').textContent=pk(paid.reduce((a,m)=>a+m.fee,0)+468000);$('fDue').textContent=pk(due.reduce((a,m)=>a+m.fee,0)+44500);$('fOver').textContent=pk(over.reduce((a,m)=>a+m.fee,0)+9500);$('fSent').textContent=fSentCount;
+ const order={over:0,due:1,paid:2};
+ $('feeRows').innerHTML=[...M].sort((a,b)=>order[a.fs]-order[b.fs]).map(m=>'<tr><td style="font-weight:600">'+m.name+'</td><td class="m hm">'+m.plan+'</td><td class="r">'+pk(m.fee)+'</td><td class="hm">'+m.due+'</td><td>'+(m.fs==='paid'?'<span class="chip ok">Paid · '+m.pay+'</span>':m.fs==='over'?'<span class="chip risk">Overdue</span>':'<span class="chip due">Due</span>')+'</td><td class="r">'+(m.fs==='paid'?'<span class="m s">Receipt sent</span>':(feeSent[m.id]?'<span class="chip ok">Reminded</span> ':'<button class="btn2" onclick="feeRemind('+m.id+')">Remind</button> ')+'<button class="btn3" onclick="markPaid('+m.id+')">Mark paid</button>')+'</td></tr>').join('');
+}
+function renderTrainers(){const t=[['Hira Malik',39,16,13.1,'82%',2,'9 of 11'],['Sana Khan',48,21,11.4,'76%',3,'12 of 16'],['Ali Raza',62,24,10.2,'71%',6,'14 of 22'],['Bilal Ahmed',71,25,9.6,'64%',8,'10 of 19']];
+ $('trRows').innerHTML=t.map(r=>'<tr><td><div style="display:flex;align-items:center;gap:10px"><div class="av" style="color:var(--blue)">'+ini(r[0])+'</div><b>'+r[0]+'</b></div></td><td class="r">'+r[1]+'</td><td class="r hm">'+r[2]+'</td><td class="r hm">'+r[3]+'</td><td class="r" style="color:'+(parseInt(r[4])>=75?'var(--lime)':'var(--text)')+'">'+r[4]+'</td><td class="r" style="color:'+(r[5]>5?'var(--orange)':'var(--text)')+'">'+r[5]+'</td><td class="r hm">'+r[6]+'</td></tr>').join('')}
+const dev=[['0012','ZAIN A',1],['0047','MARYAM',2],['0103','USMAN T',3],['0118','AYESHA N',4],['0124','HAMZA SH',6],['0161','NEW 161',null]];
+function renderDevices(){$('devRows').innerHTML=dev.map((d,i)=>{const m=d[2]&&M.find(x=>x.id===d[2]);return '<tr><td>'+d[0]+'</td><td class="hm">'+d[1]+'</td><td>'+(m?m.name:'<select id="pick" style="background:#151B23;color:#F2F5F8;border:1px solid #232B36;border-radius:8px;padding:6px"><option>Choose member…</option><option value="13">Bilal Rafiq</option><option value="14">Hassan Ali</option></select>')+'</td><td class="r hm">'+(m?m.visits:2)+'</td><td class="r">'+(m?'<span class="chip ok">Matched</span>':'<button class="btn2" onclick="matchDev('+i+')">Match</button>')+'</td></tr>'}).join('')}
+function matchDev(i){const s=$('pick');if(!s||!s.value||s.value.startsWith('Choose')){toast('<b>Pick a member first</b>');return}const name=s.options[s.selectedIndex].text;M.push({id:+s.value,name,plan:'Silver · monthly',tr:'Ali',last:0,src:'Fingerprint',visits:2,fee:5500,due:'30 Dec',fs:'paid',pay:'cash'});dev[i][2]=+s.value;dev[i][1]='NEW 161';toast('<b>Fingerprint 0161 matched to '+name+'</b><div class="m s">Their visits now count in Oxvio</div>');renderAll()}
+function renderReports(){const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],hrs=['6 AM','8 AM','10 AM','12 PM','4 PM','6 PM','8 PM','10 PM'],base=[.5,.35,.15,.12,.3,.85,1,.45],df=[1,.95,.92,.9,.8,.65,.4];
+ let s='<div></div>'+days.map(d=>'<div style="text-align:center">'+d+'</div>').join('');hrs.forEach((h,i)=>{s+='<div style="display:flex;align-items:center">'+h+'</div>';df.forEach(f=>{s+='<div class="h" title="'+Math.round(base[i]*f*60)+' check-ins" style="background:rgba(200,242,90,'+(0.08+base[i]*f*.92).toFixed(2)+')"></div>'})});$('heat').innerHTML=s;
+ $('ret').innerHTML=[['Jul',58],['Aug',61],['Sep',64],['Oct',69],['Nov',74]].map(([m,v],i,a)=>'<div class="c"><div style="font-weight:700;font-size:12px">'+v+'%</div><div class="b" style="height:'+(v*1.6)+'px;'+(i===a.length-1?'background:#C8F25A':'')+'"></div><div class="m s">'+m+'</div></div>').join('')}
+function openMember(id){const m=M.find(x=>x.id===id);const atRisk=m.last>=3;
+ $('drawer').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><div class="m s">Member profile</div><button class="btn3" onclick="closeDrawer()">Close</button></div>'+
+ '<div style="display:flex;gap:14px;align-items:center;margin-top:18px"><div class="av" style="width:56px;height:56px;font-size:18px">'+ini(m.name)+'</div><div><div style="font-size:20px;font-weight:800">'+m.name+'</div><div class="m s">'+m.plan+' · Trainer '+m.tr+'</div></div></div>'+
+ '<div class="grid4" style="grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px"><div class="card" style="padding:12px"><div class="m s">This month</div><div style="font-size:22px;font-weight:800">'+m.visits+'</div></div><div class="card" style="padding:12px"><div class="m s">Last visit</div><div style="font-size:15px;font-weight:800;margin-top:4px;color:'+(atRisk?'var(--orange)':'var(--text)')+'">'+lastTxt(m.last)+'</div></div><div class="card" style="padding:12px"><div class="m s">Check-in</div><div style="font-size:15px;font-weight:800;margin-top:4px">'+m.src+'</div></div></div>'+
+ '<div class="card" style="margin-top:12px"><div class="m s">Fees</div><div style="margin-top:6px">'+feeChip(m)+'</div><div class="m s" style="margin-top:8px">'+pk(m.fee)+'</div></div>'+
+ '<div class="card" style="margin-top:12px"><div class="m s" style="margin-bottom:6px">Training and diet (from the member app)</div><div class="li"><div style="flex:1">Workout plan</div><b>Push / Pull / Legs</b></div><div class="li"><div style="flex:1">Diet plan</div><b>Fat loss · 1,700 kcal</b></div><div class="li"><div style="flex:1">Weight change</div><b>-1.2 kg in 3 weeks</b></div></div>'+
+ '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">'+(atRisk?(sent[m.id]?'<span class="chip ok" style="padding:10px 14px">Reminder sent</span>':'<button class="btn" onclick="remind('+m.id+');openMember('+m.id+')">Send reminder</button>'):'')+(m.fs!=='paid'?'<button class="btn3" onclick="markPaid('+m.id+');openMember('+m.id+')">Mark fee paid</button>':'')+'<button class="btn3" onclick="toast(\'<b>Calling '+m.name+'…</b>\')">Call</button></div>';
+ $('drawer').classList.add('show');$('dbg').classList.add('show')}
+function closeDrawer(){$('drawer').classList.remove('show');$('dbg').classList.remove('show')}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+function renderAll(){renderDash();renderMembers();renderFees();renderDevices()}
+$('gymName').textContent=GYM;$('gymName2').textContent=GYM;$('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+renderFeed();renderWeek();renderTrainers();renderReports();renderAll();
+</script>
+</body>
+</html>
